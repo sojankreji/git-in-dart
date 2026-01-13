@@ -2,6 +2,8 @@
 
 [![pub package](https://img.shields.io/pub/v/git_on_dart.svg)](https://pub.dev/packages/git_on_dart)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![GitHub repo](https://img.shields.io/badge/GitHub-sojankreji%2Fgit--in--dart-blue.svg?logo=github)](https://github.com/sojankreji/git-in-dart)
+[![GitHub issues](https://img.shields.io/github/issues/sojankreji/git-in-dart)](https://github.com/sojankreji/git-in-dart/issues)
 
 A pure Dart implementation of Git, optimized for Flutter mobile applications (Android & iOS). Build native Git clients for mobile with full local and remote repository support.
 
