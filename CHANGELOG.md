@@ -1,3 +1,13 @@
+## 0.1.2
+
+* **SSH Support**: Fully implemented SSH push and pull operations using `dartssh2` package
+* Added SSH authentication with private key and optional passphrase support
+* Supports both `git@host:path` and `ssh://user@host/path` URL formats
+* New example: `ssh_example.dart` demonstrating SSH authentication
+* Updated README with SSH usage examples and documentation
+* Fixed UTF-8 stream decoding in SSH operations
+* Improved error handling for SSH connection failures
+
 ## 0.1.0
 
 * Initial release

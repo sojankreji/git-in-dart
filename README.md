@@ -139,17 +139,29 @@ final pullResult = await pullOp.pull(
 ### SSH Authentication
 
 ```dart
-// Using SSH keys
+// Using SSH keys (now fully supported!)
 final sshCreds = SshCredentials(
   privateKeyPath: '/path/to/id_rsa',
-  passphrase: 'optional_passphrase',
+  passphrase: 'optional_passphrase', // if key is encrypted
 );
 
+// Push via SSH
 await pushOp.push(
   remoteName: 'origin',
   refspec: 'main:main',
   credentials: sshCreds,
 );
+
+// Fetch via SSH
+final fetchOp = FetchOperation(repo);
+await fetchOp.fetch(
+  remoteName: 'origin',
+  credentials: sshCreds,
+);
+
+// Supported SSH URL formats:
+// - git@github.com:user/repo.git
+// - ssh://git@github.com/user/repo.git
 ```
 
 ## Error Handling
@@ -207,9 +219,16 @@ dart test
 
 ## Limitations
 
-- **Pack Protocol**: Simplified implementation (full git pack protocol in progress)
-- **SSH Support**: Requires external SSH library for actual SSH operations
-- **Large Files**: Optimized for mobile, may need adjustments for very large repos
+- **Pack Protocol**: Simplified implementation for basic push/pull operations (full git pack protocol in progress)
+- **Large Files**: Optimized for mobile apps; no LFS support yet
+- **Advanced Features**: Stash, cherry-pick, interactive rebase, and submodules not yet implemented
+
+## Recent Updates
+
+### v0.1.1
+- ✅ **Full SSH Support**: Push and pull operations now work with SSH authentication via `dartssh2` package
+- ✅ Supports both `git@host:path` and `ssh://user@host/path` URL formats
+- ✅ SSH key-based authentication with optional passphrase support
 
 ## Contributing
 

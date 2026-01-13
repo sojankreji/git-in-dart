@@ -39,18 +39,16 @@ class IndexEntry {
   });
 
   /// Create index entry from file
-  static Future<IndexEntry> fromFile(String path, String hash,
-      FileStat stat) async {
+  static Future<IndexEntry> fromFile(
+      String path, String hash, FileStat stat) async {
     final nameLength = path.length < 0xFFF ? path.length : 0xFFF;
     final flags = nameLength & 0xFFF; // 12 bits for name length
 
     return IndexEntry(
       ctimeSeconds: stat.changed.millisecondsSinceEpoch ~/ 1000,
-      ctimeNanoseconds:
-          (stat.changed.millisecondsSinceEpoch % 1000) * 1000000,
+      ctimeNanoseconds: (stat.changed.millisecondsSinceEpoch % 1000) * 1000000,
       mtimeSeconds: stat.modified.millisecondsSinceEpoch ~/ 1000,
-      mtimeNanoseconds:
-          (stat.modified.millisecondsSinceEpoch % 1000) * 1000000,
+      mtimeNanoseconds: (stat.modified.millisecondsSinceEpoch % 1000) * 1000000,
       dev: 0, // Not used on all platforms
       ino: 0, // Not used on all platforms
       mode: _getMode(stat),
@@ -68,10 +66,10 @@ class IndexEntry {
     // Git mode format: object type (4 bits) + unix permissions (12 bits)
     // Regular file: 0b1000 (0x8) in bits 12-15
     // Permissions: 0644 (octal) = 0x1A4
-    
+
     const regularFile = 0x8000; // 0b1000 << 12
     const permissions = 0x1A4; // 0644 octal
-    
+
     return regularFile | permissions;
   }
 
@@ -315,13 +313,13 @@ class Index {
   /// Add or update an entry
   Future<void> addEntry(IndexEntry entry) async {
     final entries = await read();
-    
+
     // Remove existing entry with same path
     entries.removeWhere((e) => e.path == entry.path);
-    
+
     // Add new entry
     entries.add(entry);
-    
+
     await write(entries);
   }
 

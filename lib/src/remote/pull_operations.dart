@@ -64,11 +64,11 @@ class PullOperation {
       // Merge remote branch
       final remoteBranch = branch ?? currentBranch;
       final remoteRef = '$remoteName/$remoteBranch';
-      
+
       // Check if remote tracking branch exists
       final remoteRefPath = '${repo.gitDir}/refs/remotes/$remoteRef';
       final remoteRefFile = File(remoteRefPath);
-      
+
       if (!await remoteRefFile.exists()) {
         return PullResult(
           success: false,
@@ -79,7 +79,7 @@ class PullOperation {
 
       // Merge would need to support merging from remote refs
       // This is simplified - real implementation would resolve remote ref
-      
+
       return PullResult(
         success: true,
         fetchResult: fetchResult,

@@ -76,7 +76,7 @@ class AddOperation {
   /// Add all files in a directory
   Future<void> _addDirectory(String dirPath) async {
     final dir = Directory(dirPath);
-    
+
     await for (final entity in dir.list(recursive: true)) {
       if (entity is File) {
         // Skip .git directory
@@ -106,8 +106,7 @@ class AddOperation {
 
   /// Remove file from index
   Future<void> remove(String path) async {
-    final relativePath =
-        p.isAbsolute(path) ? repo.getRelativePath(path) : path;
+    final relativePath = p.isAbsolute(path) ? repo.getRelativePath(path) : path;
     await repo.index.removeEntry(relativePath);
   }
 }

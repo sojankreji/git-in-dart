@@ -10,7 +10,7 @@ void main() {
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('git_test');
     repo = await GitRepository.init(tempDir.path);
-    
+
     // Configure user
     final config = await repo.config;
     config.set('user', 'name', 'Test User');
@@ -36,7 +36,7 @@ void main() {
       await addOp.add(['init.txt']);
       final commitOp = CommitOperation(repo);
       await commitOp.commit('Initial commit');
-      
+
       final branch = await repo.getCurrentBranch();
       expect(branch, equals('main'));
     });
@@ -48,7 +48,7 @@ void main() {
       await addOp.add(['init.txt']);
       final commitOp = CommitOperation(repo);
       await commitOp.commit('Initial commit');
-      
+
       await repo.createBranch('feature');
       final branches = await repo.listBranches();
       expect(branches, contains('main'));
@@ -80,7 +80,8 @@ void main() {
       await File('${tempDir.path}/file1.txt').writeAsString('File 1');
       await File('${tempDir.path}/file2.txt').writeAsString('File 2');
       await Directory('${tempDir.path}/src').create();
-      await File('${tempDir.path}/src/main.dart').writeAsString('void main() {}');
+      await File('${tempDir.path}/src/main.dart')
+          .writeAsString('void main() {}');
 
       // Add all and commit
       final addOp = AddOperation(repo);
@@ -90,7 +91,7 @@ void main() {
       final commit = await commitOp.commit('Add multiple files');
 
       expect(commit.hash, hasLength(40));
-      
+
       // Verify tree structure
       final tree = await repo.readTree(commit.tree);
       expect(tree.entries.length, equals(3)); // file1, file2, src

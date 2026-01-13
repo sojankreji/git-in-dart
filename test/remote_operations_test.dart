@@ -150,7 +150,7 @@ void main() {
     test('HTTPS token credentials', () {
       final creds = HttpsCredentials.token('ghp_test_token_123');
       expect(creds.token, equals('ghp_test_token_123'));
-      
+
       final authHeader = creds.getAuthHeader();
       expect(authHeader, equals('Bearer ghp_test_token_123'));
     });
@@ -159,10 +159,11 @@ void main() {
       final creds = HttpsCredentials.basic('username', 'password');
       expect(creds.username, equals('username'));
       expect(creds.password, equals('password'));
-      
+
       final authHeader = creds.getAuthHeader();
       expect(authHeader, startsWith('Basic '));
-      expect(authHeader, contains('dXNlcm5hbWU6cGFzc3dvcmQ=')); // base64 of username:password
+      expect(authHeader,
+          contains('dXNlcm5hbWU6cGFzc3dvcmQ=')); // base64 of username:password
     });
 
     test('SSH credentials with key path', () {
@@ -170,14 +171,14 @@ void main() {
         privateKeyPath: '/home/user/.ssh/id_rsa',
         passphrase: 'secret',
       );
-      
+
       expect(creds.privateKeyPath, equals('/home/user/.ssh/id_rsa'));
       expect(creds.passphrase, equals('secret'));
     });
 
     test('credentials without values throws error', () {
       const creds = HttpsCredentials();
-      
+
       expect(
         () => creds.getAuthHeader(),
         throwsA(isA<GitException>()),
@@ -189,18 +190,18 @@ void main() {
     test('fetch from HTTPS remote (mock)', () async {
       // Note: Real fetch would require a live server
       // This test demonstrates the API structure
-      
+
       await remoteManager.addRemote(
         'origin',
         'https://github.com/user/repo.git',
       );
 
       final fetchOp = FetchOperation(repo);
-      
+
       // In real scenario with live server:
       // final result = await fetchOp.fetch('origin');
       // expect(result.success, isTrue);
-      
+
       // For now, we just verify the operation can be created
       expect(fetchOp, isNotNull);
     });
@@ -213,14 +214,15 @@ void main() {
 
       final creds = HttpsCredentials.token('test_token');
       final fetchOp = FetchOperation(repo);
-      
+
       // API structure validation
-      expect(() => fetchOp.fetch('origin', credentials: creds), returnsNormally);
+      expect(
+          () => fetchOp.fetch('origin', credentials: creds), returnsNormally);
     });
 
     test('fetch from non-existent remote throws error', () async {
       final fetchOp = FetchOperation(repo);
-      
+
       expect(
         () => fetchOp.fetch('nonexistent'),
         throwsA(isA<GitException>()),
@@ -243,11 +245,11 @@ void main() {
       );
 
       final pushOp = PushOperation(repo);
-      
+
       // In real scenario with live server:
       // final result = await pushOp.push('origin');
       // expect(result.success, isTrue);
-      
+
       // For now, we just verify the operation can be created
       expect(pushOp, isNotNull);
     });
@@ -267,14 +269,14 @@ void main() {
 
       final creds = HttpsCredentials.token('test_token');
       final pushOp = PushOperation(repo);
-      
+
       // API structure validation
       expect(() => pushOp.push('origin', credentials: creds), returnsNormally);
     });
 
     test('push to non-existent remote throws error', () async {
       final pushOp = PushOperation(repo);
-      
+
       expect(
         () => pushOp.push('nonexistent'),
         throwsA(isA<GitException>()),
@@ -295,7 +297,7 @@ void main() {
       );
 
       final pushOp = PushOperation(repo);
-      
+
       // Verify force flag is accepted
       expect(() => pushOp.push('origin', force: true), returnsNormally);
     });
@@ -316,11 +318,11 @@ void main() {
       );
 
       final pullOp = PullOperation(repo);
-      
+
       // In real scenario with live server:
       // final result = await pullOp.pull('origin');
       // expect(result.success, isTrue);
-      
+
       // For now, we just verify the operation can be created
       expect(pullOp, isNotNull);
     });
@@ -339,7 +341,7 @@ void main() {
       );
 
       final pullOp = PullOperation(repo);
-      
+
       // API structure validation
       expect(() => pullOp.pull('origin', branch: 'develop'), returnsNormally);
     });
@@ -359,7 +361,7 @@ void main() {
 
       final creds = HttpsCredentials.token('test_token');
       final pullOp = PullOperation(repo);
-      
+
       // API structure validation
       expect(() => pullOp.pull('origin', credentials: creds), returnsNormally);
     });
@@ -367,9 +369,10 @@ void main() {
 
   group('Remote Protocol Detection', () {
     test('detect HTTPS protocol', () async {
-      await remoteManager.addRemote('origin', 'https://github.com/user/repo.git');
+      await remoteManager.addRemote(
+          'origin', 'https://github.com/user/repo.git');
       final remote = await remoteManager.getRemote('origin');
-      
+
       expect(remote!.isHttps, isTrue);
       expect(remote.isSsh, isFalse);
     });
@@ -377,7 +380,7 @@ void main() {
     test('detect HTTP protocol', () async {
       await remoteManager.addRemote('origin', 'http://example.com/repo.git');
       final remote = await remoteManager.getRemote('origin');
-      
+
       expect(remote!.isHttps, isTrue);
       expect(remote.isSsh, isFalse);
     });
@@ -385,22 +388,24 @@ void main() {
     test('detect SSH protocol (git@ format)', () async {
       await remoteManager.addRemote('origin', 'git@github.com:user/repo.git');
       final remote = await remoteManager.getRemote('origin');
-      
+
       expect(remote!.isHttps, isFalse);
       expect(remote.isSsh, isTrue);
     });
 
     test('detect SSH protocol (ssh:// format)', () async {
-      await remoteManager.addRemote('origin', 'ssh://git@github.com/user/repo.git');
+      await remoteManager.addRemote(
+          'origin', 'ssh://git@github.com/user/repo.git');
       final remote = await remoteManager.getRemote('origin');
-      
+
       expect(remote!.isHttps, isFalse);
       expect(remote.isSsh, isTrue);
     });
   });
 
   group('Integration Tests', () {
-    test('complete workflow: add remote, create commit, prepare push', () async {
+    test('complete workflow: add remote, create commit, prepare push',
+        () async {
       // Add remote
       await remoteManager.addRemote(
         'origin',
@@ -411,7 +416,7 @@ void main() {
       await File('${tempDir.path}/README.md').writeAsString('# My Project');
       final addOp = AddOperation(repo);
       await addOp.add(['README.md']);
-      
+
       final commitOp = CommitOperation(repo);
       await commitOp.commit('Initial commit');
 
@@ -458,7 +463,7 @@ void main() {
 
       // Remove one remote
       await remoteManager.removeRemote('backup');
-      
+
       final remainingRemotes = await remoteManager.listRemotes();
       expect(remainingRemotes, hasLength(2));
     });

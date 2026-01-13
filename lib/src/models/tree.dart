@@ -9,16 +9,16 @@ import 'git_object.dart';
 enum GitFileMode {
   /// Directory (040000)
   directory('040000', 16384), // 0o040000
-  
+
   /// Regular non-executable file (100644)
   regularFile('100644', 33188), // 0o100644
-  
+
   /// Regular executable file (100755)
   executableFile('100755', 33261), // 0o100755
-  
+
   /// Symbolic link (120000)
   symlink('120000', 40960), // 0o120000
-  
+
   /// Gitlink (submodule) (160000)
   gitlink('160000', 57344); // 0o160000
 
@@ -65,7 +65,8 @@ class TreeEntry {
   }
 
   @override
-  String toString() => '${mode.octalString} ${isDirectory ? 'tree' : 'blob'} $hash\t$name';
+  String toString() =>
+      '${mode.octalString} ${isDirectory ? 'tree' : 'blob'} $hash\t$name';
 
   @override
   bool operator ==(Object other) {
@@ -122,7 +123,8 @@ class GitTree extends GitObject {
       // Read 20-byte SHA-1
       if (offset + 20 > data.length) break;
       final hashBytes = data.sublist(offset, offset + 20);
-      final hash = hashBytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+      final hash =
+          hashBytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
       offset += 20;
 
       entries.add(TreeEntry(

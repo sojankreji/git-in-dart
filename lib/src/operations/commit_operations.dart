@@ -137,7 +137,8 @@ class CommitOperation {
   Future<GitAuthor> _getDefaultAuthor() async {
     final config = await repo.config;
     final name = config.get('user', 'name', defaultValue: 'Unknown');
-    final email = config.get('user', 'email', defaultValue: 'unknown@example.com');
+    final email =
+        config.get('user', 'email', defaultValue: 'unknown@example.com');
 
     return GitAuthor(
       name: name as String,

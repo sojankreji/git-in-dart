@@ -38,11 +38,11 @@ abstract class GitObject {
     final content = serialize();
     final header = '${type.value} ${content.length}\x00';
     final headerBytes = Uint8List.fromList(header.codeUnits);
-    
+
     final result = Uint8List(headerBytes.length + content.length);
     result.setRange(0, headerBytes.length, headerBytes);
     result.setRange(headerBytes.length, result.length, content);
-    
+
     return result;
   }
 

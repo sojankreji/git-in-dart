@@ -112,7 +112,9 @@ class GitCommit extends GitObject {
   /// Get short commit message (first line)
   String get shortMessage {
     final firstLine = message.split('\n').first;
-    return firstLine.length > 50 ? '${firstLine.substring(0, 47)}...' : firstLine;
+    return firstLine.length > 50
+        ? '${firstLine.substring(0, 47)}...'
+        : firstLine;
   }
 
   @override

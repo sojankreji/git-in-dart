@@ -48,7 +48,7 @@ class GitConfig {
       if (parts.length >= 2) {
         final key = parts[0].trim();
         final value = parts.sublist(1).join('=').trim();
-        
+
         if (currentSection.isNotEmpty) {
           _config[currentSection]![key] = _parseValue(value);
         }
@@ -136,13 +136,13 @@ class GitConfig {
   /// Create default configuration
   static GitConfig createDefault(String path) {
     final config = GitConfig(path);
-    
+
     // Core settings
     config.set('core', 'repositoryformatversion', 0);
     config.set('core', 'filemode', true);
     config.set('core', 'bare', false);
     config.set('core', 'logallrefupdates', true);
-    
+
     // Platform-specific settings
     if (Platform.isWindows || Platform.isMacOS) {
       config.set('core', 'ignorecase', true);

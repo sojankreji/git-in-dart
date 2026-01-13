@@ -22,10 +22,12 @@ Future<void> main() async {
 
     // Create some files
     print('Creating files...');
-    await File('$repoPath/README.md').writeAsString('# My Project\n\nThis is a demo project.');
+    await File('$repoPath/README.md')
+        .writeAsString('# My Project\n\nThis is a demo project.');
     await File('$repoPath/hello.txt').writeAsString('Hello, World!');
     await Directory('$repoPath/src').create();
-    await File('$repoPath/src/main.dart').writeAsString('void main() => print("Hello!");');
+    await File('$repoPath/src/main.dart')
+        .writeAsString('void main() => print("Hello!");');
     print('✓ Files created\n');
 
     // Add files to staging area
@@ -78,7 +80,8 @@ Future<void> main() async {
     // Show commit log
     print('Commit history:');
     final logOp = LogOperation(repo);
-    final commits = await logOp.getHistory(options: const LogOptions(maxCount: 5));
+    final commits =
+        await logOp.getHistory(options: const LogOptions(maxCount: 5));
     for (final commit in commits) {
       print('  ${commit.hash.substring(0, 7)} - ${commit.shortMessage}');
       print('  Author: ${commit.author.name} <${commit.author.email}>');
@@ -89,7 +92,7 @@ Future<void> main() async {
     print('Merging feature branch...');
     final mergeOp = MergeOperation(repo);
     final mergeResult = await mergeOp.merge('feature');
-    
+
     if (mergeResult.success) {
       print('✓ Merge successful\n');
     } else {

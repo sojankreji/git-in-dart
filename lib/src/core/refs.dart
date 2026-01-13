@@ -80,7 +80,7 @@ class RefManager {
   /// Resolve a ref to its commit hash
   Future<String> _resolveRef(String refPath) async {
     final file = File('$gitDir/$refPath');
-    
+
     if (!await file.exists()) {
       throw ReferenceNotFoundException(refPath);
     }
@@ -113,7 +113,7 @@ class RefManager {
   Future<void> deleteBranch(String branch) async {
     final path = '$headsDir/$branch';
     final file = File(path);
-    
+
     if (!await file.exists()) {
       throw ReferenceNotFoundException('refs/heads/$branch');
     }
@@ -166,7 +166,7 @@ class RefManager {
   Future<void> deleteTag(String tag) async {
     final path = '$tagsDir/$tag';
     final file = File(path);
-    
+
     if (!await file.exists()) {
       throw ReferenceNotFoundException('refs/tags/$tag');
     }
@@ -197,7 +197,7 @@ class RefManager {
   /// Clean up empty parent directories
   Future<void> _cleanupEmptyDirs(Directory dir) async {
     if (!await dir.exists()) return;
-    
+
     final isEmpty = await dir.list().isEmpty;
     if (isEmpty && dir.path != refsDir) {
       await dir.delete();

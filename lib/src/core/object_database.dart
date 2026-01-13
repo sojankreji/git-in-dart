@@ -111,7 +111,8 @@ class ObjectDatabase {
       // Parse header
       final nullIdx = decompressed.indexOf(0);
       if (nullIdx == -1) {
-        throw const InvalidObjectException('Invalid object format: no null byte');
+        throw const InvalidObjectException(
+            'Invalid object format: no null byte');
       }
 
       final header = String.fromCharCodes(decompressed.sublist(0, nullIdx));
@@ -185,7 +186,8 @@ class ObjectDatabase {
     // Yield in chunks
     const chunkSize = 64 * 1024; // 64KB chunks
     for (var i = 0; i < content.length; i += chunkSize) {
-      final end = (i + chunkSize < content.length) ? i + chunkSize : content.length;
+      final end =
+          (i + chunkSize < content.length) ? i + chunkSize : content.length;
       yield content.sublist(i, end);
     }
   }

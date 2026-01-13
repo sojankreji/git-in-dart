@@ -67,6 +67,5 @@ class GitAuthor {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(name, email, timestamp, timezone);
+  int get hashCode => Object.hash(name, email, timestamp, timezone);
 }

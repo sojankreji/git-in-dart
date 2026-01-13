@@ -52,7 +52,8 @@ class RebaseOperation {
     }
 
     // Get commits to replay (from base to current)
-    final commitsToReplay = await logOp.getCommitsBetween(baseHash, currentHash);
+    final commitsToReplay =
+        await logOp.getCommitsBetween(baseHash, currentHash);
 
     if (commitsToReplay.isEmpty) {
       // Already up-to-date
@@ -176,7 +177,7 @@ class RebaseOperation {
         final blob = await repo.readBlob(change.newHash!);
         await file.parent.create(recursive: true);
         await file.writeAsBytes(blob.content);
-        
+
         // Update index
         final stat = await file.stat();
         final entry = await IndexEntry.fromFile(

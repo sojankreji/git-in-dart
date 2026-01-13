@@ -100,7 +100,7 @@ class MergeOperation {
     // Update working tree and index
     final commit = await repo.readCommit(targetHash);
     final tree = await repo.readTree(commit.tree);
-    
+
     // Update index from tree
     final entries = <IndexEntry>[];
     await _collectIndexEntriesFromTree(tree, '', entries);
@@ -151,7 +151,7 @@ class MergeOperation {
 
       if (result.hasConflict) {
         conflicts.add(path);
-        
+
         // Write conflict to working tree
         final absPath = repo.getWorkPath(path);
         final file = File(absPath);

@@ -63,8 +63,7 @@ class RepositoryStatus {
     this.currentCommit,
   });
 
-  bool get isClean =>
-      staged.isEmpty && unstaged.isEmpty && untracked.isEmpty;
+  bool get isClean => staged.isEmpty && unstaged.isEmpty && untracked.isEmpty;
 
   @override
   String toString() {
@@ -220,7 +219,7 @@ class StatusOperation {
     await for (final entity in dir.list(recursive: true)) {
       if (entity is File) {
         final relativePath = repo.getRelativePath(entity.path);
-        
+
         // Skip .git directory
         if (relativePath.startsWith('.git/') || relativePath == '.git') {
           continue;

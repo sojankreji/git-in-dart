@@ -263,9 +263,10 @@ class RemoteManager {
 
 /// Base64 encoding helper
 String base64Encode(List<int> bytes) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const chars =
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   final output = StringBuffer();
-  
+
   for (var i = 0; i < bytes.length; i += 3) {
     final b1 = bytes[i];
     final b2 = i + 1 < bytes.length ? bytes[i + 1] : 0;

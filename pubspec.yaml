@@ -1,6 +1,6 @@
 name: git_on_dart
 description: Pure Dart git implementation optimized for Flutter mobile apps. Provides local and remote git operations (init, commit, push, pull, merge, rebase) with HTTPS/SSH authentication.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/yourusername/git-on-dart
 issue_tracker: https://github.com/yourusername/git-on-dart/issues
 
@@ -19,6 +19,9 @@ dependencies:
   
   # Platform-specific paths (for Flutter integration)
   path_provider: ^2.1.0
+  
+  # SSH client for remote operations
+  dartssh2: ^2.12.0
 
 dev_dependencies:
   lints: ^3.0.0
