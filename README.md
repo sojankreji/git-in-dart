@@ -1,4 +1,4 @@
-# git_on_dart
+# git_in_dart
 
 A pure Dart implementation of Git, optimized for Flutter mobile applications (Android & iOS).
 
