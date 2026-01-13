@@ -34,6 +34,8 @@ export 'src/remote/remote_manager.dart'
 export 'src/remote/fetch_operations.dart' show FetchOperation, FetchResult;
 export 'src/remote/push_operations.dart' show PushOperation, PushResult;
 export 'src/remote/pull_operations.dart' show PullOperation, PullResult;
+export 'src/remote/clone_operations.dart'
+    show CloneOperation, CloneResult, CloneProgress, ProgressCallback;
 
 // Exceptions
 export 'src/exceptions/git_exceptions.dart'

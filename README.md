@@ -20,6 +20,7 @@ A pure Dart implementation of Git, optimized for Flutter mobile applications (An
 
 ### Remote Operations
 - ✅ **Remote Management**: add, remove, list remotes
+- ✅ **Clone**: create local copy of remote repository
 - ✅ **Fetch**: download refs and objects from remote
 - ✅ **Push**: upload commits to remote (with force option)
 - ✅ **Pull**: fetch and merge in one operation
@@ -111,6 +112,18 @@ if (mergeResult.hasConflicts) {
 ### Remote Operations
 
 ```dart
+// Clone a repository
+final cloneOp = CloneOperation();
+final cloneResult = await cloneOp.clone(
+  url: 'https://github.com/username/repo.git',
+  path: '/path/to/destination',
+  credentials: HttpsCredentials.token('your_token'),
+);
+
+if (cloneResult.success) {
+  print('Cloned to ${cloneResult.repository!.workDir}');
+}
+
 // Add a remote
 final remoteManager = RemoteManager(repo);
 await remoteManager.addRemote(
@@ -184,18 +197,38 @@ if (result.isSuccess) {
 }
 ```
 
-## Example
+## Examples
 
-See the [example](example/git_demo.dart) directory for a complete working example demonstrating:
+The package includes several comprehensive examples:
+
+### [git_demo.dart](example/git_demo.dart)
+Complete working example demonstrating:
 - Repository initialization
 - File staging and commits
 - Branch management
 - Merge operations
 - Status checking
 
-Run it with:
+### [ssh_example.dart](example/ssh_example.dart)
+SSH authentication examples:
+- Fetch with SSH keys
+- Push with SSH authentication
+- Pull operations
+
+### [clone_example.dart](example/clone_example.dart)
+Repository cloning scenarios:
+- Clone public repositories
+- Clone with HTTPS token auth
+- Clone with SSH
+- Progress tracking
+- Bare repositories
+- Custom branch and remote names
+
+Run examples with:
 ```bash
 dart run example/git_demo.dart
+dart run example/ssh_example.dart
+dart run example/clone_example.dart
 ```
 
 ## Architecture
@@ -217,6 +250,7 @@ dart test
 
 - 12 local operation tests
 - 31 remote operation tests
+- 6 clone operation tests
 - Full workflow integration tests
 
 ## Limitations
@@ -227,7 +261,13 @@ dart test
 
 ## Recent Updates
 
-### v0.1.1
+### v0.1.3
+- ✅ **Clone Operation**: Full repository cloning with HTTPS and SSH
+- ✅ Progress tracking, bare repositories, branch selection
+- ✅ Automatic tracking branch configuration
+- ✅ New comprehensive clone examples
+
+### v0.1.2
 - ✅ **Full SSH Support**: Push and pull operations now work with SSH authentication via `dartssh2` package
 - ✅ Supports both `git@host:path` and `ssh://user@host/path` URL formats
 - ✅ SSH key-based authentication with optional passphrase support

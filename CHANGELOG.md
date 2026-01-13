@@ -1,3 +1,13 @@
+## 0.1.3
+
+* **Clone Operation**: Fully implemented repository cloning functionality
+* Added `CloneOperation` with support for HTTPS and SSH protocols
+* Clone features: progress tracking, bare repositories, specific branch checkout, custom remote names
+* Automatic tracking branch configuration after clone
+* New example: `clone_example.dart` with 7 different clone scenarios
+* Updated documentation with clone examples and API reference
+* Fixed repository property naming consistency (`workDir`)
+
 ## 0.1.2
 
 * **SSH Support**: Fully implemented SSH push and pull operations using `dartssh2` package

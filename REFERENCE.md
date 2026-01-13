@@ -228,11 +228,14 @@ if (result.success) {
 - `log` - View commit history
 - `merge` - Merge branches (3-way merge)
 - `rebase` - Rebase commits
+- `clone` - Clone remote repository
+- `fetch` - Fetch from remote
+- `push` - Push to remote
+- `pull` - Fetch and merge
 
 🚧 **Not Yet Implemented:**
 - `diff` - Generate diffs
 - `pack` - Create packfiles
-- `clone/fetch/pull/push` - Remote operations (by design - local only)
 
 ## Testing
 
