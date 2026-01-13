@@ -1,6 +1,6 @@
 /// Pure Dart git implementation for Flutter
 ///
-/// Provides local git operations compatible with standard git format.
+/// Provides local and remote git operations compatible with standard git format.
 /// Optimized for mobile (Android/iOS) with memory-efficient streaming,
 /// async operations, and platform-aware file handling.
 library git_on_dart;
@@ -27,6 +27,13 @@ export 'src/operations/merge_operations.dart'
     show MergeOperation, MergeResult, FileMergeResult;
 export 'src/operations/rebase_operations.dart'
     show RebaseOperation, RebaseResult, RebaseCommand, ChangeType, TreeChange;
+
+// Remote operations
+export 'src/remote/remote_manager.dart'
+    show Remote, RemoteManager, Credentials, HttpsCredentials, SshCredentials;
+export 'src/remote/fetch_operations.dart' show FetchOperation, FetchResult;
+export 'src/remote/push_operations.dart' show PushOperation, PushResult;
+export 'src/remote/pull_operations.dart' show PullOperation, PullResult;
 
 // Exceptions
 export 'src/exceptions/git_exceptions.dart'
