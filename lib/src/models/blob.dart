@@ -50,5 +50,5 @@ class GitBlob extends GitObject {
   int get size => content.length;
 
   @override
-  String toString() => 'blob $hash (${size} bytes)';
+  String toString() => 'blob $hash ($size bytes)';
 }

@@ -5,7 +5,6 @@ import 'dart:io';
 import '../core/repository.dart';
 import '../core/index.dart';
 import '../models/commit.dart';
-import '../models/git_author.dart';
 import '../operations/log_operations.dart';
 import '../operations/commit_operations.dart';
 import '../operations/checkout_operations.dart';
@@ -37,7 +36,7 @@ class RebaseOperation {
     // Get current branch
     final currentBranch = await repo.getCurrentBranch();
     if (currentBranch == null) {
-      throw GitException('Cannot rebase in detached HEAD state');
+      throw const GitException('Cannot rebase in detached HEAD state');
     }
 
     // Get current and target commits
@@ -49,7 +48,7 @@ class RebaseOperation {
     final baseHash = await logOp.findCommonAncestor(currentHash, targetHash);
 
     if (baseHash == null) {
-      throw GitException('No common ancestor found');
+      throw const GitException('No common ancestor found');
     }
 
     // Get commits to replay (from base to current)

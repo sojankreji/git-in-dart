@@ -31,7 +31,7 @@ class GitResult<T> {
   /// Transform the success value
   GitResult<R> map<R>(R Function(T) transform) {
     if (isSuccess && data != null) {
-      return GitResult.success(transform(data!));
+      return GitResult.success(transform(data as T));
     }
     return GitResult.failure(error);
   }

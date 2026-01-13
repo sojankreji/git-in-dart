@@ -6,7 +6,6 @@ import '../core/repository.dart';
 import '../remote/remote_manager.dart';
 import '../remote/fetch_operations.dart';
 import '../operations/merge_operations.dart';
-import '../exceptions/git_exceptions.dart';
 
 /// Pull result
 class PullResult {
@@ -65,8 +64,6 @@ class PullOperation {
       // Merge remote branch
       final remoteBranch = branch ?? currentBranch;
       final remoteRef = '$remoteName/$remoteBranch';
-      
-      final mergeOp = MergeOperation(repo);
       
       // Check if remote tracking branch exists
       final remoteRefPath = '${repo.gitDir}/refs/remotes/$remoteRef';

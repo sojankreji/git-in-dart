@@ -67,7 +67,7 @@ class GitCommit extends GitObject {
     }
 
     if (tree == null || author == null || committer == null) {
-      throw FormatException('Invalid commit format');
+      throw const FormatException('Invalid commit format');
     }
 
     final message = lines.skip(messageStartIdx).join('\n');
@@ -116,5 +116,5 @@ class GitCommit extends GitObject {
   }
 
   @override
-  String toString() => 'commit $hash\n${shortMessage}';
+  String toString() => 'commit $hash\n$shortMessage';
 }

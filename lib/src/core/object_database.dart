@@ -111,7 +111,7 @@ class ObjectDatabase {
       // Parse header
       final nullIdx = decompressed.indexOf(0);
       if (nullIdx == -1) {
-        throw InvalidObjectException('Invalid object format: no null byte');
+        throw const InvalidObjectException('Invalid object format: no null byte');
       }
 
       final header = String.fromCharCodes(decompressed.sublist(0, nullIdx));
@@ -177,7 +177,7 @@ class ObjectDatabase {
     // Skip header
     final nullIdx = decompressed.indexOf(0);
     if (nullIdx == -1) {
-      throw InvalidObjectException('Invalid object format');
+      throw const InvalidObjectException('Invalid object format');
     }
 
     final content = decompressed.sublist(nullIdx + 1);
@@ -192,13 +192,13 @@ class ObjectDatabase {
 
   /// Compress data using zlib (DEFLATE)
   Uint8List _compress(Uint8List data) {
-    final encoder = ZLibEncoder();
+    const encoder = ZLibEncoder();
     return Uint8List.fromList(encoder.encode(data));
   }
 
   /// Decompress zlib data
   Uint8List _decompress(Uint8List data) {
-    final decoder = ZLibDecoder();
+    const decoder = ZLibDecoder();
     return Uint8List.fromList(decoder.decodeBytes(data));
   }
 
@@ -242,7 +242,7 @@ class ObjectDatabase {
 
     final nullIdx = decompressed.indexOf(0);
     if (nullIdx == -1) {
-      throw InvalidObjectException('Invalid object format');
+      throw const InvalidObjectException('Invalid object format');
     }
 
     final header = String.fromCharCodes(decompressed.sublist(0, nullIdx));

@@ -166,7 +166,7 @@ void main() {
     });
 
     test('SSH credentials with key path', () {
-      final creds = SshCredentials(
+      const creds = SshCredentials(
         privateKeyPath: '/home/user/.ssh/id_rsa',
         passphrase: 'secret',
       );
@@ -176,7 +176,7 @@ void main() {
     });
 
     test('credentials without values throws error', () {
-      final creds = HttpsCredentials();
+      const creds = HttpsCredentials();
       
       expect(
         () => creds.getAuthHeader(),

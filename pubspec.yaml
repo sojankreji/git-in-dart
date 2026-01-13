@@ -1,7 +1,8 @@
 name: git_on_dart
-description: Pure Dart git implementation optimized for Flutter mobile apps (Android/iOS). Provides local git operations compatible with standard git format.
+description: Pure Dart git implementation optimized for Flutter mobile apps. Provides local and remote git operations (init, commit, push, pull, merge, rebase) with HTTPS/SSH authentication.
 version: 0.1.0
-homepage: https://github.com/yourusername/git-on-dart
+repository: https://github.com/yourusername/git-on-dart
+issue_tracker: https://github.com/yourusername/git-on-dart/issues
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

@@ -3,7 +3,6 @@ library;
 
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:crypto/crypto.dart';
 import 'git_object.dart';
 
 /// File mode in git tree
@@ -152,14 +151,6 @@ class GitTree extends GitObject {
 
   @override
   Uint8List serialize() {
-    // Calculate total size
-    var totalSize = 0;
-    for (final entry in entries) {
-      totalSize += entry.mode.octalString.length + 1; // mode + space
-      totalSize += utf8.encode(entry.name).length + 1; // name + null
-      totalSize += 20; // SHA-1 hash (binary)
-    }
-
     final result = BytesBuilder();
 
     for (final entry in entries) {

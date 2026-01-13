@@ -98,7 +98,6 @@ class RefManager {
 
   /// Read a branch reference
   Future<String> readBranch(String branch) async {
-    final path = '$headsDir/$branch';
     return await _resolveRef('refs/heads/$branch');
   }
 

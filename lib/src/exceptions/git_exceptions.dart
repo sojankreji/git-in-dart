@@ -25,8 +25,7 @@ class RepositoryNotFoundException extends GitException {
 
 /// Invalid git object or corrupted data
 class InvalidObjectException extends GitException {
-  const InvalidObjectException(String message, [String? details])
-      : super(message, details);
+  const InvalidObjectException(super.message, [super.details]);
 }
 
 /// Reference (branch/tag) not found
@@ -51,20 +50,17 @@ class DirtyWorkingTreeException extends GitException {
 
 /// Invalid index file format
 class InvalidIndexException extends GitException {
-  const InvalidIndexException(String message, [String? details])
-      : super(message, details);
+  const InvalidIndexException(super.message, [super.details]);
 }
 
 /// File system operation failed
 class FileSystemException extends GitException {
-  const FileSystemException(String message, [String? details])
-      : super(message, details);
+  const FileSystemException(super.message, [super.details]);
 }
 
 /// Invalid configuration
 class InvalidConfigException extends GitException {
-  const InvalidConfigException(String message, [String? details])
-      : super(message, details);
+  const InvalidConfigException(super.message, [super.details]);
 }
 
 /// Operation was cancelled

@@ -7,7 +7,6 @@ import 'object_database.dart';
 import 'refs.dart';
 import 'config.dart';
 import 'index.dart';
-import '../models/git_author.dart';
 import '../models/commit.dart';
 import '../models/tree.dart';
 import '../models/blob.dart';

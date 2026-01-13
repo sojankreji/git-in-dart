@@ -49,7 +49,7 @@ class MergeOperation {
     // Get current branch and commit
     final currentBranch = await repo.getCurrentBranch();
     if (currentBranch == null) {
-      throw GitException('Cannot merge in detached HEAD state');
+      throw const GitException('Cannot merge in detached HEAD state');
     }
 
     final ourCommitHash = await repo.refs.resolveHead();
@@ -68,7 +68,7 @@ class MergeOperation {
     );
 
     if (baseHash == null) {
-      throw GitException('No common ancestor found');
+      throw const GitException('No common ancestor found');
     }
 
     // Check for fast-forward

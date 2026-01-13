@@ -1,7 +1,6 @@
 /// Commit operation - create commits from staged changes
 library;
 
-import 'dart:typed_data';
 import '../core/repository.dart';
 import '../models/git_author.dart';
 import '../models/commit.dart';
@@ -23,7 +22,7 @@ class CommitOperation {
     // Read index
     final entries = await repo.index.read();
     if (entries.isEmpty) {
-      throw GitException('No changes staged for commit');
+      throw const GitException('No changes staged for commit');
     }
 
     // Build tree from index

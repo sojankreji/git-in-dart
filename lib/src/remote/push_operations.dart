@@ -2,7 +2,6 @@
 library;
 
 import 'dart:io';
-import 'dart:convert';
 import '../core/repository.dart';
 import '../remote/remote_manager.dart';
 import '../exceptions/git_exceptions.dart';
@@ -128,7 +127,6 @@ class PushOperation {
   String _buildPushData(String refspec, String hash, bool force) {
     // This is a simplified version - real implementation needs pack protocol
     final parts = refspec.split(':');
-    final localRef = parts[0];
     final remoteRef = parts.length > 1 ? parts[1] : parts[0];
     
     return '$hash $remoteRef\n';

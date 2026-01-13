@@ -62,7 +62,7 @@ class HttpsCredentials extends Credentials {
       final encoded = base64Encode(credentials.codeUnits);
       return 'Basic $encoded';
     }
-    throw GitException('No credentials provided');
+    throw const GitException('No credentials provided');
   }
 }
 

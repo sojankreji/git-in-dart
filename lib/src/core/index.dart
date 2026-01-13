@@ -123,7 +123,7 @@ class Index {
   /// Parse index data
   List<IndexEntry> _parse(Uint8List data) {
     if (data.length < 12) {
-      throw InvalidIndexException('Index too short');
+      throw const InvalidIndexException('Index too short');
     }
 
     // Read header
@@ -153,7 +153,7 @@ class Index {
   /// Parse a single index entry
   (IndexEntry, int) _parseEntry(Uint8List data, int offset) {
     if (offset + 62 > data.length) {
-      throw InvalidIndexException('Entry truncated');
+      throw const InvalidIndexException('Entry truncated');
     }
 
     final ctimeSeconds = _readUint32(data, offset);
@@ -181,7 +181,7 @@ class Index {
     }
 
     if (pathEnd >= data.length) {
-      throw InvalidIndexException('Path not null-terminated');
+      throw const InvalidIndexException('Path not null-terminated');
     }
 
     final path = String.fromCharCodes(data.sublist(offset + 62, pathEnd));

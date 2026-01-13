@@ -200,7 +200,7 @@ void main() {
 
   group('Object Database', () {
     test('write and read blob', () async {
-      final content = 'Hello, World!';
+      const content = 'Hello, World!';
       final contentBytes = Uint8List.fromList(content.codeUnits);
       final hash = await repo.objects.writeBlob(contentBytes);
 
@@ -211,7 +211,7 @@ void main() {
     });
 
     test('SHA-1 hash is deterministic', () async {
-      final content = 'Test content';
+      const content = 'Test content';
       final contentBytes = Uint8List.fromList(content.codeUnits);
       final hash1 = await repo.objects.writeBlob(contentBytes);
       final hash2 = await repo.objects.writeBlob(contentBytes);

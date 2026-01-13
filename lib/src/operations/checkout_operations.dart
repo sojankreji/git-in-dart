@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import '../core/repository.dart';
 import '../models/tree.dart';
-import '../models/commit.dart';
 import '../core/index.dart';
 import '../exceptions/git_exceptions.dart';
 
